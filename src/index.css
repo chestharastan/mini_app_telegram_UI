@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fallback theme for the plain-web storefront. Inside Telegram, telegram.js
+   overrides these vars with the user's real theme (inline styles win). */
+:root {
+  --tg-bg: #ffffff;
+  --tg-text: #111827;
+  --tg-hint: #6b7280;
+  --tg-link: #2481cc;
+  --tg-button: #2481cc;
+  --tg-button-text: #ffffff;
+  --tg-secondary-bg: #f2f4f7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tg-bg: #14181f;
+    --tg-text: #f3f4f6;
+    --tg-hint: #98a1ad;
+    --tg-link: #6ab3f3;
+    --tg-button: #2ea6ff;
+    --tg-button-text: #ffffff;
+    --tg-secondary-bg: #1e242e;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--tg-bg, #ffffff);
+  color: var(--tg-text, #000000);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+}
+
+/* Hide number input spinners for a cleaner look */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Cart icon bounce when an item lands in it */
+@keyframes cartBump {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.35); }
+  55% { transform: scale(0.88); }
+  75% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.cart-bump {
+  animation: cartBump 0.5s ease;
+}
